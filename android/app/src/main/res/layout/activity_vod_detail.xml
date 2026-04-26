@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    VOD Detail Layout — matches reference image 2
+    ┌──────────────────────────────────────────────────────┐
+    │  ← Title (top bar)                                   │
+    ├──────────────────────────────────────────────────────┤
+    │  [Poster]  📢: Director                              │
+    │            📅: Release date                           │
+    │            🎬: Duration                               │
+    │            🎵: Genre                                  │
+    │            🎭: Cast                                   │
+    │            ⭐: Rating                                 │
+    │            [▶ PLAY]  [♡ ADD TO FAV]                  │
+    │            Plot text...                               │
+    └──────────────────────────────────────────────────────┘
+-->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <!-- ① Blurred background poster (cinematic dim) -->
+    <ImageView
+        android:id="@+id/bg_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:alpha="0.38" />
+
+    <!-- ② Soft dark overlay so text is readable -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#99000000" />
+
+    <!-- ③ Loading indicator (centered, shown while fetching full info) -->
+    <ProgressBar
+        android:id="@+id/loading_bar"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="center"
+        android:visibility="gone"
+        android:indeterminateTint="@color/accent" />
+
+    <!-- ④ Full content layout -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Top bar: back arrow + title -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:background="#1A000000">
+
+
+            <TextView
+                android:id="@+id/detail_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="14dp"
+                android:textColor="@color/text_prime"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:maxLines="1"
+                android:ellipsize="end" />
+        </LinearLayout>
+
+
+        <!-- Scrollable main content -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:scrollbars="none"
+            android:focusable="false"
+            android:fadeScrollbars="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="24dp">
+
+                <!-- LEFT: Poster -->
+                <ImageView
+                    android:id="@+id/poster_image"
+                    android:layout_width="160dp"
+                    android:layout_height="240dp"
+                    android:scaleType="centerCrop"
+                    android:background="@color/surface2" />
+
+                <Space android:layout_width="28dp" android:layout_height="1dp" />
+
+                <!-- RIGHT: All metadata + buttons + plot -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <!-- Rating badge row (shown when rating > 0) -->
+                    <TextView
+                        android:id="@+id/rating_badge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="14dp"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp"
+                        android:visibility="gone" />
+
+                    <!-- Director row -->
+                    <LinearLayout
+                        android:id="@+id/row_director"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="12dp"
+                        android:visibility="gone">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_camera"
+                            android:tint="@color/text_sub" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="10dp"
+                            android:text=":"
+                            android:textColor="@color/text_sub"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tv_director"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/text_prime"
+                            android:textSize="14sp"
+                            android:maxLines="1"
+                            android:ellipsize="end" />
+                    </LinearLayout>
+
+                    <!-- Release date row -->
+                    <LinearLayout
+                        android:id="@+id/row_date"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="12dp"
+                        android:visibility="gone">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_calendar"
+                            android:tint="@color/text_sub" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="10dp"
+                            android:text=":"
+                            android:textColor="@color/text_sub"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tv_date"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/text_prime"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <!-- Duration row -->
+                    <LinearLayout
+                        android:id="@+id/row_duration"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="12dp"
+                        android:visibility="gone">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_time"
+                            android:tint="@color/text_sub" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="10dp"
+                            android:text=":"
+                            android:textColor="@color/text_sub"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tv_duration"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/text_prime"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <!-- Genre row -->
+                    <LinearLayout
+                        android:id="@+id/row_genre"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="12dp"
+                        android:visibility="gone">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_genre"
+                            android:tint="@color/text_sub" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="10dp"
+                            android:text=":"
+                            android:textColor="@color/text_sub"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tv_genre"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/text_prime"
+                            android:textSize="14sp"
+                            android:maxLines="2"
+                            android:ellipsize="end" />
+                    </LinearLayout>
+
+                    <!-- Cast row -->
+                    <LinearLayout
+                        android:id="@+id/row_cast"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="top"
+                        android:layout_marginBottom="12dp"
+                        android:visibility="gone">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_people"
+                            android:tint="@color/text_sub"
+                            android:layout_marginTop="2dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="10dp"
+                            android:text=":"
+                            android:textColor="@color/text_sub"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tv_cast"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/text_prime"
+                            android:textSize="14sp"
+                            android:maxLines="3"
+                            android:ellipsize="end" />
+                    </LinearLayout>
+
+                    <!-- Rating row (star icon) -->
+                    <LinearLayout
+                        android:id="@+id/row_rating_display"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="20dp"
+                        android:visibility="gone">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_star"
+                            android:tint="#FFD700" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="10dp"
+                            android:text=":"
+                            android:textColor="@color/text_sub"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tv_rating_display"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/text_prime"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Action buttons -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="20dp">
+
+                        <!-- PLAY button -->
+                        <LinearLayout
+                            android:id="@+id/btn_play"
+                            android:layout_width="wrap_content"
+                            android:layout_height="46dp"
+                            android:orientation="horizontal"
+                            android:gravity="center"
+                            android:paddingStart="28dp"
+                            android:paddingEnd="28dp"
+                            android:background="@drawable/bg_btn_filled"
+                            android:stateListAnimator="@null"
+                            android:focusable="true"
+                            android:focusableInTouchMode="false">
+
+                            <ImageView
+                                android:id="@+id/btn_play_icon"
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:src="@drawable/ic_play"
+                                android:tint="#FFFFFF" />
+
+                            <TextView
+                                android:id="@+id/btn_play_label"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:text="PLAY"
+                                android:textColor="#FFFFFF"
+                                android:textSize="14sp"
+                                android:textStyle="bold"
+                                android:letterSpacing="0.06" />
+                        </LinearLayout>
+
+                        <Space android:layout_width="14dp" android:layout_height="1dp" />
+
+                        <!-- ADD TO FAV button -->
+                        <LinearLayout
+                            android:id="@+id/btn_fav"
+                            android:layout_width="wrap_content"
+                            android:layout_height="46dp"
+                            android:orientation="horizontal"
+                            android:gravity="center"
+                            android:paddingStart="20dp"
+                            android:paddingEnd="20dp"
+                            android:background="@drawable/bg_btn_outline"
+                            android:stateListAnimator="@null"
+                            android:focusable="true"
+                            android:focusableInTouchMode="false">
+
+                            <ImageView
+                                android:id="@+id/btn_fav_icon"
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:src="@drawable/ic_favorite_border"
+                                android:tint="@color/text_sub" />
+
+                            <TextView
+                                android:id="@+id/btn_fav_label"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:text="ADD TO FAV"
+                                android:textColor="@color/text_sub"
+                                android:textSize="14sp"
+                                android:textStyle="bold"
+                                android:letterSpacing="0.04" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Plot / Overview section -->
+                    <LinearLayout
+                        android:id="@+id/section_plot"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/tv_plot"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/text_sub"
+                            android:textSize="13sp"
+                            android:lineSpacingMultiplier="1.6" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+
+</FrameLayout>

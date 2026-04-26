@@ -1,0 +1,74 @@
+name: streamz_tv
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  firebase_core: ^3.15.2
+  firebase_remote_config: ^5.5.0
+
+  # State Management & Navigation
+  get: ^4.6.6
+
+  # HTTP Requests (for Xtream Codes API)
+  dio: ^5.7.0
+
+  # Video Player
+  better_player_plus: ^1.1.5
+
+  # Local Storage (for settings/cache)
+  shared_preferences: ^2.3.2
+
+  # Secure Storage (for credentials + PIN)
+  flutter_secure_storage: ^9.2.4
+
+  # PIN hashing
+  crypto: ^3.0.3
+
+  # Image Loading (for channel logos)
+  cached_network_image: ^3.4.1
+
+  # XML Parsing (for EPG)
+  xml: ^6.5.0
+
+  cupertino_icons: ^1.0.8
+
+  # Pinned version — 'any' accepts breaking releases
+  path_provider: ^2.1.4
+
+  # Screen-on lock during playback
+  wakelock_plus: ^1.4.0
+
+  firebase_crashlytics: ^4.3.10
+  firebase_app_check: ^0.3.2
+
+  # Network connectivity checking
+  connectivity_plus: ^6.0.3
+
+  flutter_cache_manager: ^3.3.2
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/logo_icon.png"
+  adaptive_icon_background: "#0A0A0A"
+  adaptive_icon_foreground: "assets/images/logo_icon.png"
+  min_sdk_android: 21
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/

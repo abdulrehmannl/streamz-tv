@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    VOD Activity Layout — matches reference image 1
+    ┌─────────────────────┬──────────────────────────────────────┐
+    │  Category sidebar   │  [Search Bar]                        │
+    │  (vertical scroll)  │  ┌────┬────┬────┬────┐              │
+    │                     │  │    │    │    │    │  movie grid   │
+    │  |EN| COMEDY   428  │  │    │    │    │    │  (4 cols)     │
+    │  |EN| FRENCH.. 803  │  └────┴────┴────┴────┘              │
+    └─────────────────────┴──────────────────────────────────────┘
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:background="@color/bg">
+
+    <!-- ① Left sidebar: icon nav -->
+    <include layout="@layout/layout_sidebar" />
+
+    <!-- ② Thin divider -->
+    <View
+        android:layout_width="1dp"
+        android:layout_height="match_parent"
+        android:background="@color/divider" />
+
+    <!-- ③ Category list panel (fixed width, vertical scroll) -->
+    <LinearLayout
+        android:layout_width="220dp"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="@color/surface">
+
+        <!-- Search bar inside category panel (searches movies, not categories) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:background="@color/surface2">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:src="@drawable/ic_search"
+                android:tint="@color/accent" />
+
+            <EditText
+                android:id="@+id/main_search"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:background="@android:color/transparent"
+                android:hint="Search Movies..."
+                android:textColor="@color/text_prime"
+                android:textColorHint="@color/text_sub"
+                android:textSize="13sp"
+                android:maxLines="1"
+                android:inputType="text"
+                android:imeOptions="actionSearch"
+                android:focusable="true"
+                android:nextFocusDown="@+id/cat_recycler" />
+        </LinearLayout>
+
+        <!-- Thin divider under search -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider" />
+
+        <!-- Category list -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/cat_recycler"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:focusable="true"
+            android:descendantFocusability="afterDescendants"
+            android:nextFocusUp="@+id/main_search"
+            android:nextFocusRight="@+id/grid_recycler"
+            android:scrollbars="none" />
+    </LinearLayout>
+
+    <!-- ④ Thin divider -->
+    <View
+        android:layout_width="1dp"
+        android:layout_height="match_parent"
+        android:background="@color/divider" />
+
+    <!-- ⑤ Main content: movie grid -->
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/grid_recycler"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="6dp"
+            android:clipToPadding="false"
+            android:focusable="true"
+            android:descendantFocusability="afterDescendants"
+            android:nextFocusLeft="@+id/cat_recycler"
+            android:scrollbars="none" />
+
+        <!-- Loading + empty state, centered -->
+        <LinearLayout
+            android:id="@+id/status_container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:focusable="false"
+            android:clickable="false"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ProgressBar
+                android:id="@+id/loading_bar"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:indeterminate="true"
+                android:indeterminateTint="@color/accent"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/empty_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text=""
+                android:textColor="@color/text_sub"
+                android:textSize="16sp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+    </FrameLayout>
+
+</LinearLayout>

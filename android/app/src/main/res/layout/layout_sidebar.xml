@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Static left sidebar — included in DVR, VOD, Series activities -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/sidebar_panel"
+    android:layout_width="60dp"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/surface"
+    android:gravity="center_horizontal">
+
+    <!-- Logo / App Icon -->
+    <ImageView
+        android:id="@+id/sidebar_logo"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginBottom="8dp"
+        android:src="@drawable/ic_media_fallback"
+        android:scaleType="fitCenter"
+        android:contentDescription="Logo" />
+
+    <!-- TV / Channels -->
+    <ImageView
+        android:id="@+id/sidebar_btn_tv"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="6dp"
+        android:padding="8dp"
+        android:src="@drawable/ic_camera"
+        android:scaleType="fitCenter"
+        android:contentDescription="TV"
+        android:focusable="true"
+        android:clickable="true" />
+
+    <!-- Movies -->
+    <ImageView
+        android:id="@+id/sidebar_btn_movies"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="6dp"
+        android:padding="8dp"
+        android:src="@drawable/ic_play"
+        android:scaleType="fitCenter"
+        android:contentDescription="Movies"
+        android:focusable="true"
+        android:clickable="true" />
+
+    <!-- Series -->
+    <ImageView
+        android:id="@+id/sidebar_btn_series"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="6dp"
+        android:padding="8dp"
+        android:src="@drawable/ic_genre"
+        android:scaleType="fitCenter"
+        android:contentDescription="Series"
+        android:focusable="true"
+        android:clickable="true" />
+
+
+</LinearLayout>
